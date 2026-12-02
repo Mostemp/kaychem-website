@@ -75,7 +75,7 @@ export default function App() {
       {/* Top Banner Bar */}
       <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs md:text-sm font-semibold py-1.5 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
         <span className="flex items-center gap-1">
-          <MapPin className="w-3.5 h-3.5 inline" /> Msasa Along Mutare Road, Harare
+          <MapPin className="w-3.5 h-3.5 inline" /> 26 Whites Way, Msasa, Harare
         </span>
         <span className="hidden md:inline">|</span>
         <span className="flex items-center gap-1.5 font-bold">
@@ -255,7 +255,7 @@ export default function App() {
               </h1>
 
               <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Operating in <strong>Msasa along Mutare Road</strong>, Kaychem Pvt Ltd delivers maximum gold yield through high-temperature elution stripping, high-pressure industrial steam boilers, and complete metallurgical security.
+                Operating at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare, Kaychem Pvt Ltd delivers maximum gold yield through high-temperature elution stripping, high-pressure industrial steam boilers, and complete metallurgical security.
               </p>
 
               {/* Tagline Box from Flyer */}
@@ -333,7 +333,7 @@ export default function App() {
                         Heavy-Duty Industrial Boilers & Complete Elution Circuits
                       </p>
                       <p className="text-amber-400 font-bold text-sm">
-                        Msasa, Mutare Road, Harare
+                        26 Whites Way, Msasa, Harare
                       </p>
                     </div>
                   </div>
@@ -889,11 +889,11 @@ export default function App() {
                 </div>
 
                 <h3 className="text-3xl sm:text-4xl font-extrabold text-white">
-                  Strategically Located in Msasa, Harare
+                  Strategically Located at 26 Whites Way, Msasa
                 </h3>
 
                 <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                  Our processing and boiler facilities are located directly in <strong>Msasa along Mutare Road</strong>. Msasa is Harare’s premier heavy industrial and mining supply corridor, offering fast transit access from major gold mining belts across Zimbabwe including Mashonaland East, Mutoko, Bindura, Shamva, Chegutu, and Manicaland.
+                  Our processing and boiler facilities are located at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare. Msasa is Harare’s premier heavy industrial and mining supply corridor, offering fast transit access from major gold mining belts across Zimbabwe including Mashonaland East, Mutoko, Bindura, Shamva, Chegutu, and Manicaland.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
@@ -901,7 +901,7 @@ export default function App() {
                     <span className="font-bold text-amber-400 flex items-center gap-1.5">
                       <Building2 className="w-4 h-4" /> Physical Address
                     </span>
-                    <p className="text-gray-300">Msasa Industrial Area, Along Mutare Road, Harare, Zimbabwe</p>
+                    <p className="text-gray-300">26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-black/50 border border-white/5 space-y-1">
@@ -914,7 +914,7 @@ export default function App() {
 
                 <div className="flex flex-wrap gap-4 pt-2">
                   <a 
-                    href="https://maps.google.com/?q=Msasa+Mutare+Road+Harare+Zimbabwe" 
+                    href="https://maps.google.com/?q=26+Whites+Way+Msasa+Harare+Zimbabwe" 
                     target="_blank" 
                     rel="noreferrer"
                     className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm flex items-center gap-2 transition-all shadow-md"
@@ -925,7 +925,7 @@ export default function App() {
                   </a>
 
                   <a 
-                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20am%20coming%20to%20your%20Msasa%20facility%20along%20Mutare%20Road.`}
+                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20am%20coming%20to%20your%20facility%20at%2026%20Whites%20Way,%20Msasa,%20Harare.`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-6 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-bold text-sm flex items-center gap-2 transition-all"
@@ -945,15 +945,15 @@ export default function App() {
                       <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
                       <span className="text-sm font-bold text-white">Facility Status: Open</span>
                     </div>
-                    <span className="text-xs text-amber-400 font-mono">Mutare Rd Corridor</span>
+                    <span className="text-xs text-amber-400 font-mono">26 Whites Way</span>
                   </div>
 
                   <div className="h-44 rounded-xl bg-[#1a202c] flex flex-col items-center justify-center p-4 text-center border border-white/5 relative overflow-hidden">
                     <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
                     <MapPin className="w-10 h-10 text-amber-400 animate-bounce mb-2 relative z-10" />
                     <div className="relative z-10 font-bold text-white text-base">KAYCHEM PVT LTD</div>
-                    <div className="relative z-10 text-xs text-gray-300">Msasa Industrial Hub, Along Mutare Road</div>
-                    <div className="relative z-10 text-[11px] text-amber-400 mt-1">Direct highway access for heavy transport & delivery trucks</div>
+                    <div className="relative z-10 text-xs text-gray-300">26 Whites Way, Msasa, Harare</div>
+                    <div className="relative z-10 text-[11px] text-amber-400 mt-1">Along Mutare Road Corridor • Heavy Transport Access</div>
                   </div>
 
                   <div className="text-xs text-gray-400 space-y-1">
@@ -1035,7 +1035,7 @@ export default function App() {
                   <div>
                     <div className="text-xs text-gray-400">Msasa Plant</div>
                     <div className="text-sm font-semibold text-white">
-                      Along Mutare Road, Msasa, Harare, Zimbabwe
+                      26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe
                     </div>
                   </div>
                 </div>
@@ -1194,7 +1194,7 @@ export default function App() {
             <div>
               <div className="text-white font-bold mb-3 text-sm">Location</div>
               <p className="text-gray-400 mb-2">
-                Msasa Industrial Area<br />
+                26 Whites Way, Msasa<br />
                 Along Mutare Road<br />
                 Harare, Zimbabwe
               </p>
@@ -1212,7 +1212,7 @@ export default function App() {
             <div className="flex items-center gap-4">
               <span>Gold Processing Solutions</span>
               <span>•</span>
-              <span>Msasa, Harare</span>
+              <span>26 Whites Way, Msasa, Harare</span>
             </div>
           </div>
         </div>

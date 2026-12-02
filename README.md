@@ -1,7 +1,7 @@
 # KAYCHEM Pvt Ltd - Official Website
 
 > **"FOR BEST RESULTS, CHOOSE KAYCHEM"**  
-> Operational Hub: Msasa Along Mutare Road, Harare, Zimbabwe  
+> Operational Hub: 26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe  
 > Direct Contact & WhatsApp: `+263 78 637 7804`
 
 Official modern web application for **KAYCHEM Pvt Ltd**, specialists in **Gold Carbon Elution Services** and **Industrial Steam Boilers for Gold Processing**.
@@ -49,6 +49,6 @@ The optimized production bundle will be created in the `dist/` directory.
 ---
 
 ## 📞 Contact Information
-- **Facility:** Msasa Industrial Area, Along Mutare Road, Harare, Zimbabwe
+- **Facility:** 26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe
 - **Phone / WhatsApp:** `+263 78 637 7804`
 - **Email / Inquiries:** Through the website contact form or direct WhatsApp
