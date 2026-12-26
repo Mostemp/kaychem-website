@@ -80,7 +80,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#090b10] text-gray-100 font-sans selection:bg-amber-500 selection:text-black">
       {/* Top Banner Bar */}
-      <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs md:text-sm font-semibold py-1.5 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
+      <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs font-semibold py-1 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
         <span className="flex items-center gap-1">
           <MapPin className="w-3.5 h-3.5 inline" /> 26 Whites Way, Msasa, Harare
         </span>
@@ -91,14 +91,14 @@ export default function App() {
         </span>
         <span className="hidden lg:inline">|</span>
         <span className="hidden lg:flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5" /> High-Recovery Elution Systems & Boilers
+          <Sparkles className="w-3.5 h-3.5" /> High-Recovery Elution Systems &amp; Boilers
         </span>
       </div>
 
       {/* Main Navigation */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#090b10]/95 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6 h-20">
+          <div className="flex items-center justify-between gap-6 h-16">
             {/* Logo */}
             <a href="#" className="flex items-center gap-3 shrink-0 group">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
@@ -180,51 +180,51 @@ export default function App() {
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 industrial-grid">
+      <section className="relative overflow-hidden py-6 lg:py-8 lg:min-h-[calc(100vh-5.75rem)] flex items-center industrial-grid">
         {/* Glow ambient spots */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute top-20 right-10 w-72 h-72 bg-yellow-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             {/* Left Column: Headline and Pitch */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-4">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>HARARE'S PREMIER GOLD PROCESSING HUB</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Gold Carbon <br />
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.08]">
+                Gold Carbon{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500">
                   Elution Services
                 </span>
-                <span className="block text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-200 mt-2 font-mono">
-                  & Industrial Boilers
+                <span className="block text-xl sm:text-2xl lg:text-3xl font-bold text-gray-200 mt-1.5 font-mono">
+                  &amp; Industrial Boilers
                 </span>
               </h1>
 
-              <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl">
                 Operating at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare, Kaychem Pvt Ltd delivers maximum gold yield through Ministry-approved 1,000 kg elution boilers (Units B, C &amp; D), controlled 115°C stripping, and complete metallurgical security.
               </p>
 
               {/* Tagline Box from Flyer */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-black/80 to-[#141822] border-l-4 border-amber-500 shadow-lg">
-                <div className="text-xs uppercase tracking-wider text-amber-400 font-bold mb-1">Our Commitment</div>
-                <div className="text-lg sm:text-xl font-black text-white italic tracking-wide">
+              <div className="px-4 py-3 rounded-xl bg-gradient-to-r from-black/80 to-[#141822] border-l-4 border-amber-500 shadow-lg">
+                <div className="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-0.5">Our Commitment</div>
+                <div className="text-base sm:text-lg font-black text-white italic tracking-wide">
                   "FOR BEST RESULTS, CHOOSE KAYCHEM"
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <a 
                   href="#calculator"
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-extrabold text-sm sm:text-base hover:from-amber-400 hover:to-yellow-400 shadow-xl shadow-amber-500/20 flex items-center gap-2 hover:scale-[1.02] transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-extrabold text-sm hover:from-amber-400 hover:to-yellow-400 shadow-xl shadow-amber-500/20 flex items-center gap-2 hover:scale-[1.02] transition-all"
                 >
-                  <Calculator className="w-5 h-5" />
+                  <Calculator className="w-4 h-4" />
                   <span>Estimate Carbon Recovery</span>
                 </a>
 
@@ -232,25 +232,25 @@ export default function App() {
                   href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20would%20like%20to%20inquire%20about%20your%20Elution%20and%20Boiler%20Services%20in%20Msasa.`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-6 py-3.5 rounded-xl bg-[#18202f] hover:bg-[#202b3f] text-emerald-400 border border-emerald-500/40 font-bold text-sm sm:text-base flex items-center gap-2 transition-all hover:scale-[1.02]"
+                  className="px-5 py-2.5 rounded-xl bg-[#18202f] hover:bg-[#202b3f] text-emerald-400 border border-emerald-500/40 font-bold text-sm flex items-center gap-2 transition-all hover:scale-[1.02]"
                 >
-                  <MessageCircle className="w-5 h-5 fill-current" />
+                  <MessageCircle className="w-4 h-4 fill-current" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
 
               {/* Key Trust Signals */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+              <div className="grid grid-cols-3 gap-4 pt-3.5 border-t border-white/10">
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-amber-400">99%+</div>
+                  <div className="text-xl sm:text-2xl font-black text-amber-400">99%+</div>
                   <div className="text-xs text-gray-400 font-medium">Stripping Efficiency</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-white">24-48h</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">24-48h</div>
                   <div className="text-xs text-gray-400 font-medium">Fast Turnaround</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-amber-400">100%</div>
+                  <div className="text-xl sm:text-2xl font-black text-amber-400">100%</div>
                   <div className="text-xs text-gray-400 font-medium">Fidelity &amp; CID Witnessed</div>
                 </div>
               </div>
@@ -259,12 +259,12 @@ export default function App() {
 
             {/* Right Column: Visual Card with Official Flyer Branding */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="relative mx-auto max-w-sm lg:max-w-[390px]">
                 {/* Glowing border card */}
-                <div className="relative rounded-2xl bg-[#12151e] border-2 border-amber-500/40 p-3 shadow-2xl shadow-amber-500/20 overflow-hidden group">
+                <div className="relative rounded-2xl bg-[#12151e] border-2 border-amber-500/40 p-2.5 shadow-2xl shadow-amber-500/20 overflow-hidden group">
                   
-                  {/* Actual Flyer Image */}
-                  <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-black">
+                  {/* Actual Flyer Image - Uncropped Square Framing */}
+                  <div className="relative rounded-xl overflow-hidden aspect-square bg-black">
                     <img 
                       src={flyerImage} 
                       onError={(e) => {
@@ -272,33 +272,24 @@ export default function App() {
                         e.currentTarget.src = '/kaychem-flyer.png';
                       }}
                       alt="Kaychem Gold Carbon Elution Services" 
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
                     />
                     
                     {/* Badge Overlay */}
-                    <div className="absolute top-3 right-3 px-3 py-1 bg-black/85 backdrop-blur-md rounded-full border border-amber-400 text-amber-300 text-xs font-bold tracking-wide">
+                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-black/85 backdrop-blur-md rounded-full border border-amber-400 text-amber-300 text-[11px] font-bold tracking-wide">
                       Official Service Flyer
-                    </div>
-
-                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4 text-center">
-                      <p className="text-xs text-gray-300 font-medium">
-                        Heavy-Duty Industrial Boilers & Complete Elution Circuits
-                      </p>
-                      <p className="text-amber-400 font-bold text-sm">
-                        26 Whites Way, Msasa, Harare
-                      </p>
                     </div>
                   </div>
 
                   {/* Quick Feature Badges below card */}
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/60 border border-white/5 text-gray-300">
-                      <Flame className="w-4 h-4 text-amber-400" />
-                      <span>115°C / 100 kPa Boilers</span>
+                      <Flame className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span className="truncate">115°C / 100 kPa Boilers</span>
                     </div>
                     <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/60 border border-white/5 text-gray-300">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      <span>Ministry Approved</span>
+                      <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span className="truncate">Ministry Approved</span>
                     </div>
                   </div>
 
@@ -1111,13 +1102,13 @@ export default function App() {
       </footer>
 
       {/* PERSISTENT FLOATING CALL & WHATSAPP BUTTONS (FOR ZIMBABWE CLIENTS) */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-3">
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-2">
         <a 
           href={`tel:${phone.replace(/\s+/g, '')}`}
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm shadow-2xl shadow-amber-500/40 hover:scale-105 transition-all"
+          className="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs shadow-2xl shadow-amber-500/40 hover:scale-105 transition-all"
           aria-label="Call Kaychem"
         >
-          <Phone className="w-5 h-5 fill-black" />
+          <Phone className="w-4 h-4 fill-black" />
           <span className="hidden sm:inline">Call {phone}</span>
           <span className="sm:hidden font-bold">Call Us</span>
         </a>
@@ -1126,10 +1117,10 @@ export default function App() {
           href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20am%20interested%20in%20your%20Gold%20Carbon%20Elution%20and%20Boiler%20Services.`}
           target="_blank"
           rel="noreferrer"
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-2xl shadow-emerald-500/50 hover:scale-105 transition-all"
+          className="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs shadow-2xl shadow-emerald-500/50 hover:scale-105 transition-all"
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle className="w-5 h-5 fill-black" />
+          <MessageCircle className="w-4 h-4 fill-black" />
           <span className="hidden sm:inline">WhatsApp Kaychem</span>
           <span className="sm:hidden font-bold">WhatsApp</span>
         </a>
