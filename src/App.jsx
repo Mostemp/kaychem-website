@@ -21,6 +21,14 @@ import {
   X
 } from 'lucide-react';
 
+const NAV_LINKS = [
+  { href: '#services', label: 'Services' },
+  { href: '#boilers', label: 'Industrial Boilers' },
+  { href: '#calculator', label: 'Recovery Calculator' },
+  { href: '#process', label: 'Our Process' },
+  { href: '#location', label: 'Msasa Facility' },
+];
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
@@ -88,69 +96,54 @@ export default function App() {
       </div>
 
       {/* Main Navigation */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#090b10]/90 border-b border-white/10">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#090b10]/95 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between gap-6 h-20">
             {/* Logo */}
-            <div className="flex items-center space-x-3 shrink-0 mr-4">
-              <a href="#" className="flex flex-col">
-                <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-black text-black shadow-lg shadow-amber-500/20">
-                    <Flame className="w-6 h-6 text-black fill-current" />
-                  </div>
-                  <div className="text-2xl font-black tracking-wider text-white">
-                    K<span className="text-amber-400">Λ</span>YCH<span className="text-amber-400">≡</span>M
-                  </div>
+            <a href="#" className="flex items-center gap-3 shrink-0 group">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                <Flame className="w-6 h-6 text-black fill-current" />
+              </div>
+              <div className="flex flex-col justify-center leading-none">
+                <div className="text-xl sm:text-2xl font-black tracking-wider text-white whitespace-nowrap">
+                  K<span className="text-amber-400">Λ</span>YCH<span className="text-amber-400">≡</span>M
                 </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <div className="h-0.5 w-12 bg-amber-400"></div>
-                  <span className="text-[10px] tracking-widest uppercase font-bold text-gray-400">Pvt Ltd</span>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="h-0.5 w-10 bg-amber-400 rounded-full"></span>
+                  <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-gray-400 whitespace-nowrap">
+                    Pvt Ltd
+                  </span>
                 </div>
-              </a>
-            </div>
+              </div>
+            </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center space-x-6 text-sm font-medium text-gray-300">
-              <a href="#services" className="hover:text-amber-400 transition-colors">Services</a>
-              <a href="#boilers" className="hover:text-amber-400 transition-colors">Industrial Boilers</a>
-              <a href="#calculator" className="hover:text-amber-400 transition-colors">Recovery Calculator</a>
-              <a href="#process" className="hover:text-amber-400 transition-colors">Our Process</a>
-              <a href="#location" className="hover:text-amber-400 transition-colors">Msasa Facility</a>
-              <a href="#contact" className="hover:text-amber-400 transition-colors">Contact</a>
+            <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 text-sm font-medium text-gray-300">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="whitespace-nowrap hover:text-amber-400 transition-colors py-1"
+                >
+                  {link.label}
+                </a>
+              ))}
             </nav>
 
-            {/* Header Action Buttons */}
-            <div className="hidden sm:flex items-center space-x-3">
-              <a 
-                href={`tel:${phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 text-sm font-semibold transition-all"
+            {/* Right Action + Mobile Toggle */}
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href="#contact"
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm whitespace-nowrap hover:from-amber-400 hover:to-yellow-400 transition-all shadow-md shadow-amber-500/20 hover:scale-[1.02]"
               >
-                <Phone className="w-4 h-4 text-amber-400" />
-                <span>{phone}</span>
-              </a>
-              <a 
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 text-sm font-semibold transition-all"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span>WhatsApp</span>
-              </a>
-              <a 
-                href="#calculator" 
-                className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm hover:from-amber-400 hover:to-yellow-400 transition-all shadow-md shadow-amber-500/20 hover:scale-[1.02]"
-              >
-                <span>Quote</span>
+                <span>Get Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
-            </div>
 
-            {/* Mobile Menu Button */}
-            <div className="lg:hidden">
-              <button 
+              <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg bg-gray-800 text-gray-300 hover:text-white"
+                className="lg:hidden p-2 rounded-lg bg-gray-800/90 border border-white/10 text-gray-300 hover:text-white cursor-pointer"
                 aria-label="Toggle menu"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -161,65 +154,25 @@ export default function App() {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#0e1118] border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
-            <a 
-              href="#services" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Services
-            </a>
-            <a 
-              href="#boilers" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Industrial Boilers
-            </a>
-            <a 
-              href="#calculator" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Recovery Calculator
-            </a>
-            <a 
-              href="#process" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Our Process
-            </a>
-            <a 
-              href="#location" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Msasa Location
-            </a>
-            <a 
-              href="#contact" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-gray-200 hover:text-amber-400 font-medium"
-            >
-              Contact Us
-            </a>
-            <div className="pt-2 flex flex-col gap-2">
-              <a 
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-sm"
+          <div className="lg:hidden bg-[#0e1118] border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-2.5 px-2 rounded-lg text-gray-200 hover:text-amber-400 hover:bg-white/5 font-medium"
               >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp Us Directly
+                {link.label}
               </a>
-              <a 
-                href="#calculator"
+            ))}
+            <div className="pt-2">
+              <a
+                href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500 text-black font-bold text-sm"
               >
-                Calculate Elution Batch
+                <span>Get Quote</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
