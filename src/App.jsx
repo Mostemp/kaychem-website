@@ -1232,7 +1232,7 @@ export default function App() {
                 </div>
               </div>
               <p className="max-w-sm text-gray-400 text-xs leading-relaxed">
-                Leaders in Gold Carbon Elution and Industrial Boilers for gold processing. Dedicated to maximum bullion recovery, rapid cycle turnaround, and transparent metallurgical service in Zimbabwe.
+                Specialists in industrial boilers in Harare &amp; Zimbabwe, gold carbon elution (Zadra &amp; AARL), CIP/CIL gold leaching optimization, electrowinning, and Fidelity &amp; CID witnessed smelting at 26 Whites Way, Msasa.
               </p>
               <div className="text-amber-400 font-semibold italic text-xs">
                 "FOR BEST RESULTS, CHOOSE KAYCHEM"
