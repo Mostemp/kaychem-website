@@ -98,73 +98,57 @@
   animation: goldMistDriftC 14s ease-in-out infinite alternate;
 }
 
-/* Sequential golden stones falling onto carbon bed 1 by 1 */
-@keyframes goldenStoneFall {
+/* Sequential real flyer stones falling onto the carbon bed 1 by 1 */
+@keyframes realStoneDrop {
   0% {
-    transform: translate3d(0, -140px, 0) scale(0.82) rotate(var(--start-rot, -18deg));
+    transform: translate3d(0, -145%, 0) scale(0.88) rotate(var(--start-rot, -12deg));
     opacity: 0;
   }
-  6% {
-    opacity: 1;
-  }
-  17% {
-    transform: translate3d(0, 0px, 0) scale(1) rotate(0deg);
-    opacity: 1;
-  }
   20% {
-    transform: translate3d(0, -9px, 0) scale(1.02) rotate(4deg);
-    opacity: 1;
-  }
-  23% {
-    transform: translate3d(0, 0px, 0) scale(1) rotate(0deg);
     opacity: 1;
   }
   72% {
-    transform: translate3d(0, 0px, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0%, 0) scale(1) rotate(0deg);
     opacity: 1;
   }
   84% {
-    transform: translate3d(0, 3px, 0) scale(0.95) rotate(0deg);
-    opacity: 0;
+    transform: translate3d(0, -6%, 0) scale(1.015) rotate(1.5deg);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(0, -140px, 0) scale(0.82) rotate(var(--start-rot, -18deg));
-    opacity: 0;
+    transform: translate3d(0, 0%, 0) scale(1) rotate(0deg);
+    opacity: 1;
   }
 }
 
 @keyframes carbonDustImpact {
-  0%, 16% {
-    transform: translate(-50%, -50%) scale(0.2);
+  0%, 66% {
+    transform: translate(-50%, -50%) scale(0.25);
     opacity: 0;
   }
-  19% {
-    transform: translate(-50%, -50%) scale(1.1);
-    opacity: 0.75;
-  }
-  30% {
-    transform: translate(-50%, -50%) scale(1.85);
-    opacity: 0;
+  76% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.55;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.85);
+    transform: translate(-50%, -50%) scale(1.7);
     opacity: 0;
   }
 }
 
-.animate-golden-stone {
-  animation: goldenStoneFall 9s cubic-bezier(0.22, 0.78, 0.35, 1) infinite both;
+.animate-real-stone-drop {
+  animation: realStoneDrop 0.85s cubic-bezier(0.22, 0.78, 0.35, 1) both;
 }
 
 .animate-carbon-dust {
-  animation: carbonDustImpact 9s ease-out infinite both;
+  animation: carbonDustImpact 1.05s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-gold-mist-a,
   .animate-gold-mist-b,
   .animate-gold-mist-c,
-  .animate-golden-stone,
+  .animate-real-stone-drop,
   .animate-carbon-dust {
     animation: none;
   }

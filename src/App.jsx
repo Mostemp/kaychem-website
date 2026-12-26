@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import flyerImage from './assets/kaychem-flyer.png';
+import flyerBase from './assets/flyer-layers/base.png';
+import stone1 from './assets/flyer-layers/stone-1.png';
+import stone2 from './assets/flyer-layers/stone-2.png';
+import stone3 from './assets/flyer-layers/stone-3.png';
+import stone4 from './assets/flyer-layers/stone-4.png';
+import stone5 from './assets/flyer-layers/stone-5.png';
+import stone6 from './assets/flyer-layers/stone-6.png';
+import stone7 from './assets/flyer-layers/stone-7.png';
 import BoilerBlueprint from './components/BoilerBlueprint';
 import { 
   Flame, 
@@ -32,13 +39,15 @@ const NAV_LINKS = [
 
 const VALID_TABS = new Set([...NAV_LINKS.map((l) => l.id), 'quote']);
 
-const FALLING_GOLD_STONES = [
-  { id: 1, left: '22%', top: '42%', size: 22, delay: '0s', rot: '-22deg', shape: 'M4,12 L10,3 L21,5 L24,15 L15,22 L5,19 Z' },
-  { id: 2, left: '46%', top: '48%', size: 26, delay: '1.4s', rot: '18deg', shape: 'M3,11 L12,2 L23,7 L25,18 L14,23 L4,18 Z' },
-  { id: 3, left: '72%', top: '44%', size: 20, delay: '2.8s', rot: '-14deg', shape: 'M5,9 L14,3 L23,9 L20,20 L9,22 L3,15 Z' },
-  { id: 4, left: '34%', top: '53%', size: 24, delay: '4.2s', rot: '24deg', shape: 'M4,13 L11,4 L22,6 L24,17 L13,22 L4,18 Z' },
-  { id: 5, left: '59%', top: '39%', size: 21, delay: '5.6s', rot: '-20deg', shape: 'M5,10 L13,2 L22,8 L23,19 L12,22 L4,16 Z' },
-  { id: 6, left: '82%', top: '51%', size: 19, delay: '7.0s', rot: '15deg', shape: 'M3,12 L11,4 L21,6 L24,16 L14,22 L5,18 Z' },
+// Real gold stone cutouts from the flyer, ordered to fall 1-by-1 onto the carbon bed
+const FLYER_STONES = [
+  { id: 1, src: stone1, left: '14.41%', top: '22.662%', width: '17.535%', height: '10.971%', delay: '0.15s', rot: '-14deg', z: 10 },
+  { id: 3, src: stone3, left: '51.562%', top: '26.619%', width: '17.014%', height: '14.568%', delay: '1.0s', rot: '10deg', z: 11 },
+  { id: 4, src: stone4, left: '77.431%', top: '23.561%', width: '16.319%', height: '14.568%', delay: '1.85s', rot: '-10deg', z: 12 },
+  { id: 2, src: stone2, left: '37.5%', top: '40.647%', width: '14.236%', height: '13.489%', delay: '2.7s', rot: '16deg', z: 15 },
+  { id: 5, src: stone5, left: '85.417%', top: '33.813%', width: '13.889%', height: '11.151%', delay: '3.55s', rot: '12deg', z: 16 },
+  { id: 6, src: stone6, left: '59.028%', top: '31.295%', width: '28.472%', height: '28.957%', delay: '4.4s', rot: '-8deg', z: 20 },
+  { id: 7, src: stone7, left: '94.965%', top: '48.921%', width: '5.035%', height: '13.129%', delay: '5.25s', rot: '10deg', z: 18 },
 ];
 
 function getTabFromHash() {
@@ -71,12 +80,30 @@ function KaychemWordmark() {
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(getTabFromHash);
+  const [stoneCycle, setStoneCycle] = useState(0);
+  const [stonesFading, setStonesFading] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => setActiveTab(getTabFromHash());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'home') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const fadeTimer = setTimeout(() => setStonesFading(true), 9800);
+    const resetTimer = setTimeout(() => {
+      setStonesFading(false);
+      setStoneCycle((c) => c + 1);
+    }, 10500);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(resetTimer);
+    };
+  }, [activeTab, stoneCycle]);
 
   const navigateTo = (tabId) => {
     setActiveTab(tabId);
@@ -356,65 +383,57 @@ export default function App() {
                 {/* Glowing border card */}
                 <div className="relative rounded-2xl bg-[#12151e] border-2 border-amber-500/40 p-2.5 shadow-2xl shadow-amber-500/20 overflow-hidden group">
                   
-                  {/* Actual Flyer Image - Uncropped Square Framing */}
-                  <div className="relative rounded-xl overflow-hidden aspect-square bg-black">
-                    <img 
-                      src={flyerImage} 
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/kaychem-flyer.png';
-                      }}
-                      alt="Kaychem Gold Carbon Elution Services" 
-                      className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
-                    />
+                  {/* Actual Flyer Image - Uncropped with Real Falling Gold Stones */}
+                  <div className="relative rounded-xl overflow-hidden aspect-square bg-black flex items-center justify-center">
+                    <div className="relative w-full aspect-[576/556] overflow-hidden group-hover:scale-[1.03] transition-transform duration-500">
+                      <img
+                        src={flyerBase}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = '/kaychem-flyer.png';
+                        }}
+                        alt="Kaychem Gold Carbon Elution Services"
+                        className="w-full h-full object-fill block select-none"
+                      />
 
-                    {/* Sequential Falling Golden Stones onto the Carbon Bed */}
-                    <div className="absolute inset-0 pointer-events-none overflow-hidden z-10" aria-hidden="true">
-                      <svg width="0" height="0" className="absolute">
-                        <defs>
-                          <linearGradient id="goldNuggetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#FFF3B0" />
-                            <stop offset="40%" stopColor="#F5B014" />
-                            <stop offset="80%" stopColor="#C97D06" />
-                            <stop offset="100%" stopColor="#8A5202" />
-                          </linearGradient>
-                          <linearGradient id="goldFacetHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
-                            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-
-                      {FALLING_GOLD_STONES.map((stone) => (
-                        <React.Fragment key={stone.id}>
-                          {/* Impact puff ring on carbon surface */}
-                          <span
-                            className="absolute w-7 h-2.5 rounded-full bg-amber-300/40 blur-[2px] animate-carbon-dust"
-                            style={{
-                              left: stone.left,
-                              top: `calc(${stone.top} + ${stone.size * 0.72}px)`,
-                              animationDelay: stone.delay,
-                            }}
-                          />
-                          {/* Faceted Golden Nugget */}
-                          <svg
-                            viewBox="0 0 26 26"
-                            width={stone.size}
-                            height={stone.size}
-                            className="absolute drop-shadow-[0_3px_8px_rgba(245,176,20,0.65)] animate-golden-stone"
-                            style={{
-                              left: stone.left,
-                              top: stone.top,
-                              marginLeft: `-${stone.size / 2}px`,
-                              '--start-rot': stone.rot,
-                              animationDelay: stone.delay,
-                            }}
-                          >
-                            <path d={stone.shape} fill="url(#goldNuggetGrad)" stroke="#FFE58F" strokeWidth="0.7" />
-                            <polygon points="8,5 17,6 14,13 6,11" fill="url(#goldFacetHighlight)" />
-                          </svg>
-                        </React.Fragment>
-                      ))}
+                      {/* Existing Flyer Gold Stones Falling 1-by-1 onto the Carbon Bed */}
+                      <div
+                        key={stoneCycle}
+                        className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
+                          stonesFading ? 'opacity-0' : 'opacity-100'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {FLYER_STONES.map((stone) => (
+                          <React.Fragment key={stone.id}>
+                            {/* Subtle carbon dust puff where stone lands */}
+                            <span
+                              className="absolute w-10 h-3 rounded-full bg-amber-200/35 blur-[3px] animate-carbon-dust"
+                              style={{
+                                left: `calc(${stone.left} + ${parseFloat(stone.width) / 2}%)`,
+                                top: `calc(${stone.top} + ${parseFloat(stone.height) * 0.85}%)`,
+                                animationDelay: stone.delay,
+                                zIndex: stone.z - 1,
+                              }}
+                            />
+                            {/* Real gold nugget layer from the flyer */}
+                            <img
+                              src={stone.src}
+                              alt=""
+                              className="absolute block drop-shadow-[0_6px_8px_rgba(0,0,0,0.65)] animate-real-stone-drop select-none"
+                              style={{
+                                left: stone.left,
+                                top: stone.top,
+                                width: stone.width,
+                                height: stone.height,
+                                zIndex: stone.z,
+                                '--start-rot': stone.rot,
+                                animationDelay: stone.delay,
+                              }}
+                            />
+                          </React.Fragment>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
