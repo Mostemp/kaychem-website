@@ -416,11 +416,6 @@ export default function App() {
                         </React.Fragment>
                       ))}
                     </div>
-                    
-                    {/* Badge Overlay */}
-                    <div className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 bg-black/85 backdrop-blur-md rounded-full border border-amber-400 text-amber-300 text-[11px] font-bold tracking-wide">
-                      Official Service Flyer
-                    </div>
                   </div>
 
                   {/* Quick Feature Badges below card */}
