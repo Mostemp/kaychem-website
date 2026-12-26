@@ -7,8 +7,7 @@ import stone4 from './assets/flyer-layers/stone-4.png';
 import stone5 from './assets/flyer-layers/stone-5.png';
 import stone6 from './assets/flyer-layers/stone-6.png';
 import stone7 from './assets/flyer-layers/stone-7.png';
-import mineTunnelBg from './assets/mine-bg/mine-tunnel.jpg';
-import mineTrainLayer from './assets/mine-bg/mine-train.png';
+import MineTunnelBackground from './components/MineTunnelBackground';
 import BoilerBlueprint from './components/BoilerBlueprint';
 import { 
   Flame, 
@@ -284,28 +283,8 @@ export default function App() {
       {/* HERO SECTION (HOME WINDOW) */}
       {activeTab === 'home' && (
       <section className="relative overflow-hidden py-6 lg:py-8 lg:min-h-[calc(100vh-5.75rem)] flex items-center">
-        {/* Continuous Underground Mine Tunnel & Moving Ore Train Background */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <svg
-            viewBox="0 0 635 478"
-            preserveAspectRatio="xMidYMid slice"
-            className="w-full h-full opacity-100"
-          >
-            <image href={mineTunnelBg} x="0" y="0" width="635" height="478" />
-            <g style={{ transformOrigin: '240px 316px' }} className="animate-mine-train">
-              <image href={mineTrainLayer} x="0" y="0" width="635" height="478" />
-            </g>
-            {/* Soft warm glow over distant tunnel lights */}
-            <circle
-              cx="176"
-              cy="242"
-              r="72"
-              fill="rgba(251, 191, 36, 0.25)"
-              style={{ transformOrigin: '176px 242px' }}
-              className="animate-tunnel-light"
-            />
-          </svg>
-        </div>
+        {/* Unending Underground Mine Tunnel & Moving Ore Train with Rotating Wheels */}
+        <MineTunnelBackground />
 
         {/* Local Hero Gold Mist Accent */}
         <div className="absolute top-1/3 left-1/2 w-[26rem] h-[26rem] bg-amber-400/15 rounded-full blur-3xl pointer-events-none animate-gold-mist-a"></div>
