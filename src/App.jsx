@@ -38,6 +38,27 @@ function getTabFromHash() {
   return VALID_TABS.has(hash) ? hash : 'home';
 }
 
+function KaychemWordmark() {
+  return (
+    <span className="inline-flex items-baseline whitespace-nowrap">
+      <span>K</span>
+      <span className="text-amber-400">Λ</span>
+      <span>YCH</span>
+      <svg
+        viewBox="0 0 16 20"
+        className="inline-block w-[0.58em] h-[0.72em] align-baseline mx-[0.03em] text-amber-400 fill-current"
+        aria-label="E"
+        role="img"
+      >
+        <rect x="0" y="0" width="16" height="3.4" rx="0.5" />
+        <rect x="0" y="8.3" width="16" height="3.4" rx="0.5" />
+        <rect x="0" y="16.6" width="16" height="3.4" rx="0.5" />
+      </svg>
+      <span>M</span>
+    </span>
+  );
+}
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(getTabFromHash);
@@ -136,7 +157,7 @@ export default function App() {
               </div>
               <div className="flex flex-col justify-center leading-none">
                 <div className="text-xl sm:text-2xl font-black tracking-wider text-white whitespace-nowrap">
-                  K<span className="text-amber-400">Λ</span>YCH<span className="text-amber-400">≡</span>M
+                  <KaychemWordmark />
                 </div>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="h-0.5 w-10 bg-amber-400 rounded-full"></span>
@@ -1123,7 +1144,7 @@ export default function App() {
                   <Flame className="w-4 h-4 fill-current" />
                 </div>
                 <div className="text-xl font-black tracking-wider text-white">
-                  K<span className="text-amber-400">Λ</span>YCH<span className="text-amber-400">≡</span>M <span className="text-xs text-gray-400 font-normal">Pvt Ltd</span>
+                  <KaychemWordmark /> <span className="text-xs text-gray-400 font-normal">Pvt Ltd</span>
                 </div>
               </div>
               <p className="max-w-sm text-gray-400 text-xs leading-relaxed">
