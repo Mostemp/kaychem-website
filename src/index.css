@@ -98,7 +98,7 @@
   animation: goldMistDriftC 14s ease-in-out infinite alternate;
 }
 
-/* Continuous staggered gravity-accelerated drop onto soft carbon sand (6.3s cycle per stone) */
+/* Continuous staggered gravity-accelerated drop onto soft carbon sand (12.6s cycle per stone) */
 @keyframes realStoneDrop {
   0% {
     transform: translate3d(var(--drift-x, 0px), var(--drop-y, -155px), 0) scale(0.84) rotate(var(--start-rot, -12deg));
@@ -149,7 +149,7 @@
   }
 }
 
-/* Approaching contact shadow synced to individual stone's 6.3s cycle */
+/* Approaching contact shadow synced to individual stone's 12.6s cycle */
 @keyframes stoneContactShadow {
   0%, 1.5% {
     transform: translate(-50%, -50%) scale(1.55, 0.9);
@@ -177,7 +177,7 @@
   }
 }
 
-/* Soft carbon powder dispersion puff on impact (6.3s cycle) */
+/* Soft carbon powder dispersion puff on impact (12.6s cycle) */
 @keyframes carbonDustImpact {
   0%, 8.4% {
     transform: translate(-50%, -50%) scale(0.35, 0.45);
@@ -194,16 +194,16 @@
 }
 
 .animate-real-stone-drop {
-  animation: realStoneDrop 6.3s infinite both;
+  animation: realStoneDrop 12.6s infinite both;
   will-change: transform, opacity;
 }
 
 .animate-stone-shadow {
-  animation: stoneContactShadow 6.3s infinite both;
+  animation: stoneContactShadow 12.6s infinite both;
 }
 
 .animate-carbon-dust {
-  animation: carbonDustImpact 6.3s infinite both;
+  animation: carbonDustImpact 12.6s infinite both;
 }
 
 /* Continuous 3D perspective ore train rolling forward along tunnel tracks */
