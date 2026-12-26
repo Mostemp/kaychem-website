@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import flyerImage from './assets/kaychem-flyer.png';
 import BoilerBlueprint from './components/BoilerBlueprint';
 import { 
@@ -22,16 +22,41 @@ import {
 } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '#', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#boilers', label: 'Industrial Boilers' },
-  { href: '#calculator', label: 'Recovery Calculator' },
-  { href: '#process', label: 'Our Process' },
-  { href: '#location', label: 'Msasa Facility' },
+  { id: 'home', label: 'Home' },
+  { id: 'services', label: 'Services' },
+  { id: 'boilers', label: 'Industrial Boilers' },
+  { id: 'calculator', label: 'Recovery Calculator' },
+  { id: 'process', label: 'Our Process' },
+  { id: 'location', label: 'Msasa Facility' },
 ];
+
+const VALID_TABS = new Set([...NAV_LINKS.map((l) => l.id), 'quote']);
+
+function getTabFromHash() {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  if (hash === 'contact') return 'quote';
+  return VALID_TABS.has(hash) ? hash : 'home';
+}
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState(getTabFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => setActiveTab(getTabFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateTo = (tabId) => {
+    setActiveTab(tabId);
+    setMobileMenuOpen(false);
+    const targetHash = tabId === 'home' ? '#home' : `#${tabId}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   
   // WhatsApp & Contact settings
   const [phone] = useState("+263 78 637 7804");
@@ -79,7 +104,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090b10] text-gray-100 font-sans selection:bg-amber-500 selection:text-black">
+    <div className="min-h-screen flex flex-col bg-[#090b10] text-gray-100 font-sans selection:bg-amber-500 selection:text-black">
       {/* Top Banner Bar */}
       <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs font-semibold py-1 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
         <span className="flex items-center gap-1">
@@ -101,7 +126,11 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-6 h-16">
             {/* Logo */}
-            <a href="#" className="flex items-center gap-3 shrink-0 group">
+            <button
+              type="button"
+              onClick={() => navigateTo('home')}
+              className="flex items-center gap-3 shrink-0 group text-left cursor-pointer"
+            >
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
                 <Flame className="w-6 h-6 text-black fill-current" />
               </div>
@@ -116,30 +145,43 @@ export default function App() {
                   </span>
                 </div>
               </div>
-            </a>
+            </button>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 text-sm font-medium text-gray-300">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="whitespace-nowrap hover:text-amber-400 transition-colors py-1"
-                >
-                  {link.label}
-                </a>
-              ))}
+            <nav className="hidden lg:flex items-center justify-center gap-1.5 xl:gap-2.5 text-sm font-medium">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeTab === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => navigateTo(link.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative whitespace-nowrap px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-amber-500/15 text-amber-400 border-amber-500/40 font-semibold shadow-[0_0_15px_-4px_rgba(245,158,11,0.35)]'
+                        : 'text-gray-300 border-transparent hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Right Action + Mobile Toggle */}
             <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="#contact"
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm whitespace-nowrap hover:from-amber-400 hover:to-yellow-400 transition-all shadow-md shadow-amber-500/20 hover:scale-[1.02]"
+              <button
+                type="button"
+                onClick={() => navigateTo('quote')}
+                aria-current={activeTab === 'quote' ? 'page' : undefined}
+                className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm whitespace-nowrap hover:from-amber-400 hover:to-yellow-400 transition-all shadow-md shadow-amber-500/20 hover:scale-[1.02] cursor-pointer ${
+                  activeTab === 'quote' ? 'ring-2 ring-amber-200 ring-offset-2 ring-offset-[#090b10]' : ''
+                }`}
               >
                 <span>Get Quote</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
 
               <button
                 type="button"
@@ -156,31 +198,44 @@ export default function App() {
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#0e1118] border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2.5 px-2 rounded-lg text-gray-200 hover:text-amber-400 hover:bg-white/5 font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeTab === link.id;
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => navigateTo(link.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-left border transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-amber-500/15 border-amber-500/35 text-amber-400 font-semibold'
+                      : 'border-transparent text-gray-200 hover:text-amber-400 hover:bg-white/5 font-medium'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && <span className="w-2 h-2 rounded-full bg-amber-400"></span>}
+                </button>
+              );
+            })}
             <div className="pt-2">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500 text-black font-bold text-sm"
+              <button
+                type="button"
+                onClick={() => navigateTo('quote')}
+                className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500 text-black font-bold text-sm cursor-pointer ${
+                  activeTab === 'quote' ? 'ring-2 ring-amber-200' : ''
+                }`}
               >
                 <span>Get Quote</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* HERO SECTION */}
+      <main className="flex-1">
+      {/* HERO SECTION (HOME WINDOW) */}
+      {activeTab === 'home' && (
       <section className="relative overflow-hidden py-6 lg:py-8 lg:min-h-[calc(100vh-5.75rem)] flex items-center industrial-grid">
         {/* Glow ambient spots */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -221,13 +276,14 @@ export default function App() {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3 pt-1">
-                <a 
-                  href="#calculator"
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-extrabold text-sm hover:from-amber-400 hover:to-yellow-400 shadow-xl shadow-amber-500/20 flex items-center gap-2 hover:scale-[1.02] transition-all"
+                <button
+                  type="button"
+                  onClick={() => navigateTo('calculator')}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-extrabold text-sm hover:from-amber-400 hover:to-yellow-400 shadow-xl shadow-amber-500/20 flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer"
                 >
                   <Calculator className="w-4 h-4" />
                   <span>Estimate Carbon Recovery</span>
-                </a>
+                </button>
 
                 <a 
                   href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20would%20like%20to%20inquire%20about%20your%20Elution%20and%20Boiler%20Services%20in%20Msasa.`}
@@ -301,9 +357,11 @@ export default function App() {
           </div>
         </div>
       </section>
+      )}
 
-      {/* CORE CAPABILITIES & SERVICES */}
-      <section id="services" className="py-20 bg-[#0e111a] border-y border-white/5 relative">
+      {/* CORE CAPABILITIES & SERVICES WINDOW */}
+      {activeTab === 'services' && (
+      <section id="services" className="py-16 bg-[#0e111a] border-b border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -490,18 +548,22 @@ export default function App() {
 
         </div>
       </section>
+      )}
 
-      {/* BOILERS HIGHLIGHT & BLUEPRINT SECTION */}
-      <section id="boilers" className="py-20 relative bg-[#090b10] overflow-hidden">
+      {/* BOILERS HIGHLIGHT & BLUEPRINT WINDOW */}
+      {activeTab === 'boilers' && (
+      <section id="boilers" className="py-16 relative bg-[#090b10] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-[#121622] via-[#10131a] to-[#0a0c10] border border-amber-500/30 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
             <BoilerBlueprint whatsappNumber={whatsappNumber} />
           </div>
         </div>
       </section>
+      )}
 
-      {/* INTERACTIVE CARBON ELUTION & RECOVERY CALCULATOR */}
-      <section id="calculator" className="py-20 bg-[#0e111a] border-t border-white/5 relative">
+      {/* INTERACTIVE CARBON ELUTION & RECOVERY CALCULATOR WINDOW */}
+      {activeTab === 'calculator' && (
+      <section id="calculator" className="py-16 bg-[#0e111a] border-b border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -647,9 +709,11 @@ export default function App() {
 
         </div>
       </section>
+      )}
 
-      {/* 5-STEP ELUTION PROCESS WALKTHROUGH */}
-      <section id="process" className="py-20 bg-[#090b10] relative">
+      {/* 5-STEP ELUTION PROCESS WALKTHROUGH WINDOW */}
+      {activeTab === 'process' && (
+      <section id="process" className="py-16 bg-[#090b10] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -738,9 +802,11 @@ export default function App() {
 
         </div>
       </section>
+      )}
 
-      {/* STRATEGIC LOCATION: MSASA ALONG MUTARE ROAD */}
-      <section id="location" className="py-20 bg-[#0e111a] border-t border-white/5">
+      {/* STRATEGIC LOCATION: MSASA ALONG MUTARE ROAD WINDOW */}
+      {activeTab === 'location' && (
+      <section id="location" className="py-16 bg-[#0e111a] border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="bg-gradient-to-r from-[#141824] to-[#10131d] rounded-3xl border border-amber-500/30 p-8 sm:p-12 overflow-hidden shadow-2xl">
@@ -853,9 +919,11 @@ export default function App() {
 
         </div>
       </section>
+      )}
 
-      {/* CONTACT & BOOKING FORM */}
-      <section id="contact" className="py-20 bg-[#090b10] relative">
+      {/* CONTACT & BOOKING FORM WINDOW */}
+      {activeTab === 'quote' && (
+      <section id="contact" className="py-16 bg-[#090b10] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -1041,6 +1109,8 @@ export default function App() {
 
         </div>
       </section>
+      )}
+      </main>
 
       {/* FOOTER */}
       <footer className="bg-black border-t border-white/10 py-12 text-gray-400 text-xs">
@@ -1067,11 +1137,11 @@ export default function App() {
             <div>
               <div className="text-white font-bold mb-3 text-sm">Services</div>
               <ul className="space-y-2">
-                <li><a href="#services" className="hover:text-amber-400">Gold Carbon Elution</a></li>
-                <li><a href="#boilers" className="hover:text-amber-400">Industrial Boilers for Gold Processing</a></li>
-                <li><a href="#services" className="hover:text-amber-400">Electrowinning & Smelting</a></li>
-                <li><a href="#services" className="hover:text-amber-400">Carbon Reactivation & Regeneration</a></li>
-                <li><a href="#services" className="hover:text-amber-400">Mining Chemicals & Reagents</a></li>
+                <li><button type="button" onClick={() => navigateTo('services')} className="hover:text-amber-400 cursor-pointer">Gold Carbon Elution</button></li>
+                <li><button type="button" onClick={() => navigateTo('boilers')} className="hover:text-amber-400 cursor-pointer">Industrial Boilers for Gold Processing</button></li>
+                <li><button type="button" onClick={() => navigateTo('services')} className="hover:text-amber-400 cursor-pointer">Electrowinning &amp; Smelting</button></li>
+                <li><button type="button" onClick={() => navigateTo('services')} className="hover:text-amber-400 cursor-pointer">Carbon Reactivation &amp; Regeneration</button></li>
+                <li><button type="button" onClick={() => navigateTo('services')} className="hover:text-amber-400 cursor-pointer">Mining Chemicals &amp; Reagents</button></li>
               </ul>
             </div>
 
