@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 const NAV_LINKS = [
+  { href: '#', label: 'Home' },
   { href: '#services', label: 'Services' },
   { href: '#boilers', label: 'Industrial Boilers' },
   { href: '#calculator', label: 'Recovery Calculator' },
