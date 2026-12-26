@@ -32,6 +32,15 @@ const NAV_LINKS = [
 
 const VALID_TABS = new Set([...NAV_LINKS.map((l) => l.id), 'quote']);
 
+const FALLING_GOLD_STONES = [
+  { id: 1, left: '22%', top: '42%', size: 22, delay: '0s', rot: '-22deg', shape: 'M4,12 L10,3 L21,5 L24,15 L15,22 L5,19 Z' },
+  { id: 2, left: '46%', top: '48%', size: 26, delay: '1.4s', rot: '18deg', shape: 'M3,11 L12,2 L23,7 L25,18 L14,23 L4,18 Z' },
+  { id: 3, left: '72%', top: '44%', size: 20, delay: '2.8s', rot: '-14deg', shape: 'M5,9 L14,3 L23,9 L20,20 L9,22 L3,15 Z' },
+  { id: 4, left: '34%', top: '53%', size: 24, delay: '4.2s', rot: '24deg', shape: 'M4,13 L11,4 L22,6 L24,17 L13,22 L4,18 Z' },
+  { id: 5, left: '59%', top: '39%', size: 21, delay: '5.6s', rot: '-20deg', shape: 'M5,10 L13,2 L22,8 L23,19 L12,22 L4,16 Z' },
+  { id: 6, left: '82%', top: '51%', size: 19, delay: '7.0s', rot: '15deg', shape: 'M3,12 L11,4 L21,6 L24,16 L14,22 L5,18 Z' },
+];
+
 function getTabFromHash() {
   const hash = window.location.hash.replace('#', '').toLowerCase();
   if (hash === 'contact') return 'quote';
@@ -125,9 +134,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b10] text-gray-100 font-sans selection:bg-amber-500 selection:text-black">
+    <div className="min-h-screen flex flex-col bg-[#090b10] text-gray-100 font-sans selection:bg-amber-500 selection:text-black relative overflow-x-clip">
+      {/* Ambient Animated Golden Mist Background */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-[28%] left-[42%] w-[28rem] h-[28rem] bg-amber-500/20 rounded-full blur-3xl animate-gold-mist-a"></div>
+        <div className="absolute top-[18%] right-[8%] w-80 h-80 bg-yellow-500/15 rounded-full blur-3xl animate-gold-mist-b"></div>
+        <div className="absolute bottom-[12%] left-[12%] w-96 h-96 bg-amber-600/15 rounded-full blur-3xl animate-gold-mist-c"></div>
+      </div>
       {/* Top Banner Bar */}
-      <div className="bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs font-semibold py-1 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
+      <div className="relative z-10 bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700 text-black text-xs font-semibold py-1 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 md:gap-4">
         <span className="flex items-center gap-1">
           <MapPin className="w-3.5 h-3.5 inline" /> 26 Whites Way, Msasa, Harare
         </span>
@@ -254,13 +269,13 @@ export default function App() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
       {/* HERO SECTION (HOME WINDOW) */}
       {activeTab === 'home' && (
       <section className="relative overflow-hidden py-6 lg:py-8 lg:min-h-[calc(100vh-5.75rem)] flex items-center industrial-grid">
-        {/* Glow ambient spots */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute top-20 right-10 w-72 h-72 bg-yellow-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Local Hero Gold Mist Accent */}
+        <div className="absolute top-1/3 left-1/2 w-[26rem] h-[26rem] bg-amber-400/15 rounded-full blur-3xl pointer-events-none animate-gold-mist-a"></div>
+        <div className="absolute top-16 right-12 w-72 h-72 bg-yellow-500/15 rounded-full blur-3xl pointer-events-none animate-gold-mist-b"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -352,9 +367,58 @@ export default function App() {
                       alt="Kaychem Gold Carbon Elution Services" 
                       className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
                     />
+
+                    {/* Sequential Falling Golden Stones onto the Carbon Bed */}
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden z-10" aria-hidden="true">
+                      <svg width="0" height="0" className="absolute">
+                        <defs>
+                          <linearGradient id="goldNuggetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#FFF3B0" />
+                            <stop offset="40%" stopColor="#F5B014" />
+                            <stop offset="80%" stopColor="#C97D06" />
+                            <stop offset="100%" stopColor="#8A5202" />
+                          </linearGradient>
+                          <linearGradient id="goldFacetHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+                            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+
+                      {FALLING_GOLD_STONES.map((stone) => (
+                        <React.Fragment key={stone.id}>
+                          {/* Impact puff ring on carbon surface */}
+                          <span
+                            className="absolute w-7 h-2.5 rounded-full bg-amber-300/40 blur-[2px] animate-carbon-dust"
+                            style={{
+                              left: stone.left,
+                              top: `calc(${stone.top} + ${stone.size * 0.72}px)`,
+                              animationDelay: stone.delay,
+                            }}
+                          />
+                          {/* Faceted Golden Nugget */}
+                          <svg
+                            viewBox="0 0 26 26"
+                            width={stone.size}
+                            height={stone.size}
+                            className="absolute drop-shadow-[0_3px_8px_rgba(245,176,20,0.65)] animate-golden-stone"
+                            style={{
+                              left: stone.left,
+                              top: stone.top,
+                              marginLeft: `-${stone.size / 2}px`,
+                              '--start-rot': stone.rot,
+                              animationDelay: stone.delay,
+                            }}
+                          >
+                            <path d={stone.shape} fill="url(#goldNuggetGrad)" stroke="#FFE58F" strokeWidth="0.7" />
+                            <polygon points="8,5 17,6 14,13 6,11" fill="url(#goldFacetHighlight)" />
+                          </svg>
+                        </React.Fragment>
+                      ))}
+                    </div>
                     
                     {/* Badge Overlay */}
-                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-black/85 backdrop-blur-md rounded-full border border-amber-400 text-amber-300 text-[11px] font-bold tracking-wide">
+                    <div className="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 bg-black/85 backdrop-blur-md rounded-full border border-amber-400 text-amber-300 text-[11px] font-bold tracking-wide">
                       Official Service Flyer
                     </div>
                   </div>
@@ -1134,7 +1198,7 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-black border-t border-white/10 py-12 text-gray-400 text-xs">
+      <footer className="relative z-10 bg-black border-t border-white/10 py-12 text-gray-400 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
             
