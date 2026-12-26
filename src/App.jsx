@@ -289,7 +289,7 @@ export default function App() {
           <svg
             viewBox="0 0 635 478"
             preserveAspectRatio="xMidYMid slice"
-            className="w-full h-full opacity-55"
+            className="w-full h-full opacity-100"
           >
             <image href={mineTunnelBg} x="0" y="0" width="635" height="478" />
             <g style={{ transformOrigin: '240px 316px' }} className="animate-mine-train">
@@ -300,14 +300,11 @@ export default function App() {
               cx="176"
               cy="242"
               r="72"
-              fill="rgba(251, 191, 36, 0.22)"
+              fill="rgba(251, 191, 36, 0.25)"
               style={{ transformOrigin: '176px 242px' }}
               className="animate-tunnel-light"
             />
           </svg>
-          {/* Contrast & atmospheric golden-dark scrim so hero text & flyer stay crisp */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090b10]/92 via-[#090b10]/72 to-[#090b10]/45"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-transparent to-[#090b10]/70"></div>
         </div>
 
         {/* Local Hero Gold Mist Accent */}
@@ -320,27 +317,27 @@ export default function App() {
             {/* Left Column: Headline and Pitch */}
             <div className="lg:col-span-7 space-y-4">
               
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-amber-500/40 text-amber-400 text-xs font-semibold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>HARARE'S PREMIER GOLD PROCESSING HUB</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.08]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)]">
                 Gold Carbon{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500">
                   Elution Services
                 </span>
-                <span className="block text-xl sm:text-2xl lg:text-3xl font-bold text-gray-200 mt-1.5 font-mono">
+                <span className="block text-xl sm:text-2xl lg:text-3xl font-bold text-gray-100 mt-1.5 font-mono">
                   &amp; Industrial Boilers
                 </span>
               </h1>
 
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              <p className="text-gray-100 text-sm sm:text-base leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.98)]">
                 Operating at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare, Kaychem Pvt Ltd delivers maximum gold yield through Ministry-approved 1,000 kg elution boilers (Units B, C &amp; D), controlled 115°C stripping, and complete metallurgical security.
               </p>
 
               {/* Tagline Box from Flyer */}
-              <div className="px-4 py-3 rounded-xl bg-gradient-to-r from-black/80 to-[#141822] border-l-4 border-amber-500 shadow-lg">
+              <div className="px-4 py-3 rounded-xl bg-black/75 backdrop-blur-sm border-l-4 border-amber-500 shadow-lg">
                 <div className="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-0.5">Our Commitment</div>
                 <div className="text-base sm:text-lg font-black text-white italic tracking-wide">
                   "FOR BEST RESULTS, CHOOSE KAYCHEM"
@@ -370,18 +367,18 @@ export default function App() {
               </div>
 
               {/* Key Trust Signals */}
-              <div className="grid grid-cols-3 gap-4 pt-3.5 border-t border-white/10">
-                <div>
+              <div className="grid grid-cols-3 gap-3 pt-3.5 border-t border-white/15">
+                <div className="px-3 py-2 rounded-xl bg-black/55 backdrop-blur-sm border border-white/10">
                   <div className="text-xl sm:text-2xl font-black text-amber-400">99%+</div>
-                  <div className="text-xs text-gray-400 font-medium">Stripping Efficiency</div>
+                  <div className="text-xs text-gray-200 font-medium">Stripping Efficiency</div>
                 </div>
-                <div>
+                <div className="px-3 py-2 rounded-xl bg-black/55 backdrop-blur-sm border border-white/10">
                   <div className="text-xl sm:text-2xl font-black text-white">24-48h</div>
-                  <div className="text-xs text-gray-400 font-medium">Fast Turnaround</div>
+                  <div className="text-xs text-gray-200 font-medium">Fast Turnaround</div>
                 </div>
-                <div>
+                <div className="px-3 py-2 rounded-xl bg-black/55 backdrop-blur-sm border border-white/10">
                   <div className="text-xl sm:text-2xl font-black text-amber-400">100%</div>
-                  <div className="text-xs text-gray-400 font-medium">Fidelity &amp; CID Witnessed</div>
+                  <div className="text-xs text-gray-200 font-medium">Fidelity &amp; CID Witnessed</div>
                 </div>
               </div>
 
