@@ -298,7 +298,7 @@ export default function App() {
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl font-black text-amber-400">100%</div>
-                  <div className="text-xs text-gray-400 font-medium">Secured & Witnessed</div>
+                  <div className="text-xs text-gray-400 font-medium">Fidelity &amp; CID Witnessed</div>
                 </div>
               </div>
 
@@ -399,6 +399,10 @@ export default function App() {
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>Efficient desorption of fine and coarse carbon</span>
                 </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Fidelity &amp; CID present on every elution run (by law)</span>
+                </li>
               </ul>
             </div>
 
@@ -451,7 +455,7 @@ export default function App() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Fidelity Printers & Refiners (FPR) compliant handling</span>
+                  <span>Fidelity Gold Refinery &amp; CID compliant supervision</span>
                 </li>
               </ul>
             </div>
@@ -711,7 +715,7 @@ export default function App() {
               From Loaded Carbon to Bullion Bar
             </h3>
             <p className="text-gray-400 text-sm sm:text-base mt-2">
-              Every step at our Msasa facility is executed with maximum precision, security, and client visibility.
+              Every step at our Msasa facility is executed with maximum precision, client visibility, and full statutory oversight with <strong>Fidelity &amp; CID</strong> present on every elution as required by law.
             </p>
           </div>
 
@@ -756,12 +760,35 @@ export default function App() {
             {/* Step 5 */}
             <div className="bg-[#121520] p-6 rounded-2xl border border-white/5 relative group hover:border-amber-500/40 transition-all">
               <div className="text-3xl font-black text-amber-400/30 mb-2 font-mono">05</div>
-              <h4 className="text-base font-bold text-white mb-2">Smelting & Bar Handover</h4>
+              <h4 className="text-base font-bold text-white mb-2">Smelting &amp; Bar Handover</h4>
               <p className="text-xs text-gray-400 leading-relaxed">
-                Gold sludge is calcined, mixed with smelting flux, and cast into bullion bars ready for delivery or deposit at Fidelity Printers and Refiners.
+                Gold sludge is calcined, smelted into bullion bars, and officially verified with Fidelity &amp; CID oversight before handover or refinery deposit.
               </p>
             </div>
 
+          </div>
+
+          {/* Statutory Compliance Callout: Fidelity & CID */}
+          <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-[#121824] to-amber-950/30 border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-0.5">
+                  100% Legal &amp; Regulatory Compliance
+                </div>
+                <h4 className="text-base sm:text-lg font-bold text-white">
+                  Fidelity &amp; CID Present on Every Elution Run
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-300 mt-1 leading-relaxed">
+                  In strict compliance with Zimbabwean mining law, all carbon elution, electrowinning, and smelting operations at Kaychem include mandatory on-site verification by <strong>Fidelity Gold Refinery</strong> and <strong>ZRP CID</strong> officials.
+                </p>
+              </div>
+            </div>
+            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold shrink-0">
+              Statutory Gold Compliance
+            </span>
           </div>
 
         </div>
