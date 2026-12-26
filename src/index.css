@@ -98,106 +98,112 @@
   animation: goldMistDriftC 14s ease-in-out infinite alternate;
 }
 
-/* Realistic gravity-accelerated drop onto soft carbon sand */
+/* Continuous staggered gravity-accelerated drop onto soft carbon sand (6.3s cycle per stone) */
 @keyframes realStoneDrop {
   0% {
     transform: translate3d(var(--drift-x, 0px), var(--drop-y, -155px), 0) scale(0.84) rotate(var(--start-rot, -12deg));
     opacity: 0;
     animation-timing-function: linear;
   }
-  12% {
+  1.7% {
     transform: translate3d(calc(var(--drift-x, 0px) * 0.8), calc(var(--drop-y, -155px) * 0.88), 0) scale(0.88) rotate(calc(var(--start-rot, -12deg) * 0.82));
     opacity: 1;
     animation-timing-function: linear;
   }
-  32% {
+  4.6% {
     transform: translate3d(calc(var(--drift-x, 0px) * 0.42), calc(var(--drop-y, -155px) * 0.56), 0) scale(0.93) rotate(calc(var(--start-rot, -12deg) * 0.45));
     opacity: 1;
     animation-timing-function: linear;
   }
-  50% {
+  7.2% {
     transform: translate3d(calc(var(--drift-x, 0px) * 0.12), calc(var(--drop-y, -155px) * 0.18), 0) scale(0.98) rotate(calc(var(--start-rot, -12deg) * 0.14));
     opacity: 1;
     animation-timing-function: cubic-bezier(0.35, 0, 0.85, 0.65);
   }
-  62% {
+  9% {
     transform: translate3d(0px, var(--sink-y, 3px), 0) scale(1.015, 0.975) rotate(var(--tilt-impact, 2.5deg));
     opacity: 1;
     animation-timing-function: ease-out;
   }
-  75% {
+  11% {
     transform: translate3d(0px, -3.5px, 0) scale(0.995, 1.01) rotate(var(--tilt-rebound, -1.5deg));
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
-  88% {
+  12.8% {
     transform: translate3d(0px, 1px, 0) scale(1) rotate(calc(var(--tilt-impact, 2.5deg) * 0.2));
     opacity: 1;
     animation-timing-function: ease-out;
   }
-  100% {
+  14.3%, 81% {
     transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
     opacity: 1;
   }
+  93% {
+    transform: translate3d(0px, 0px, 0) scale(0.98) rotate(0deg);
+    opacity: 0;
+  }
+  95%, 100% {
+    transform: translate3d(var(--drift-x, 0px), var(--drop-y, -155px), 0) scale(0.84) rotate(var(--start-rot, -12deg));
+    opacity: 0;
+  }
 }
 
-/* Approaching contact shadow on carbon surface before & during landing */
+/* Approaching contact shadow synced to individual stone's 6.3s cycle */
 @keyframes stoneContactShadow {
-  0%, 10% {
+  0%, 1.5% {
     transform: translate(-50%, -50%) scale(1.55, 0.9);
     opacity: 0;
   }
-  52% {
+  7.5% {
     transform: translate(-50%, -50%) scale(1.15, 0.95);
     opacity: 0.35;
   }
-  62% {
+  9% {
     transform: translate(-50%, -50%) scale(1, 1);
     opacity: 0.8;
   }
-  75% {
+  11% {
     transform: translate(-50%, -50%) scale(1.06, 0.95);
     opacity: 0.6;
   }
-  100% {
+  14.3%, 81% {
     transform: translate(-50%, -50%) scale(1, 1);
     opacity: 0.72;
   }
+  93%, 100% {
+    transform: translate(-50%, -50%) scale(1, 1);
+    opacity: 0;
+  }
 }
 
-/* Soft carbon powder dispersion puff on impact */
+/* Soft carbon powder dispersion puff on impact (6.3s cycle) */
 @keyframes carbonDustImpact {
-  0%, 58% {
+  0%, 8.4% {
     transform: translate(-50%, -50%) scale(0.35, 0.45);
     opacity: 0;
   }
-  66% {
+  10.2% {
     transform: translate(-50%, -50%) scale(1.05, 0.85);
     opacity: 0.75;
   }
-  100% {
+  15.5%, 100% {
     transform: translate(-50%, -50%) scale(1.9, 1.15);
     opacity: 0;
   }
 }
 
 .animate-real-stone-drop {
-  animation-name: realStoneDrop;
-  animation-duration: var(--drop-dur, 0.88s);
-  animation-fill-mode: both;
+  animation: realStoneDrop 6.3s infinite both;
   will-change: transform, opacity;
 }
 
 .animate-stone-shadow {
-  animation-name: stoneContactShadow;
-  animation-duration: var(--drop-dur, 0.88s);
-  animation-fill-mode: both;
+  animation: stoneContactShadow 6.3s infinite both;
 }
 
 .animate-carbon-dust {
-  animation-name: carbonDustImpact;
-  animation-duration: var(--drop-dur, 0.88s);
-  animation-fill-mode: both;
+  animation: carbonDustImpact 6.3s infinite both;
 }
 
 /* Continuous 3D perspective ore train rolling forward along tunnel tracks */
@@ -261,5 +267,18 @@
   .animate-mine-train,
   .animate-tunnel-light {
     animation: none;
+  }
+
+  .animate-real-stone-drop {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-stone-shadow {
+    opacity: 0.72;
+  }
+
+  .animate-carbon-dust {
+    opacity: 0;
   }
 }
