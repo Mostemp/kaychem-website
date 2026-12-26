@@ -39,15 +39,15 @@ const NAV_LINKS = [
 
 const VALID_TABS = new Set([...NAV_LINKS.map((l) => l.id), 'quote']);
 
-// Real gold stone cutouts from the flyer, ordered to fall 1-by-1 onto the carbon bed
+// Real gold stone cutouts from the flyer, with individual gravity/mass physics to fall 1-by-1
 const FLYER_STONES = [
-  { id: 1, src: stone1, left: '14.41%', top: '22.662%', width: '17.535%', height: '10.971%', delay: '0.15s', rot: '-14deg', z: 10 },
-  { id: 3, src: stone3, left: '51.562%', top: '26.619%', width: '17.014%', height: '14.568%', delay: '1.0s', rot: '10deg', z: 11 },
-  { id: 4, src: stone4, left: '77.431%', top: '23.561%', width: '16.319%', height: '14.568%', delay: '1.85s', rot: '-10deg', z: 12 },
-  { id: 2, src: stone2, left: '37.5%', top: '40.647%', width: '14.236%', height: '13.489%', delay: '2.7s', rot: '16deg', z: 15 },
-  { id: 5, src: stone5, left: '85.417%', top: '33.813%', width: '13.889%', height: '11.151%', delay: '3.55s', rot: '12deg', z: 16 },
-  { id: 6, src: stone6, left: '59.028%', top: '31.295%', width: '28.472%', height: '28.957%', delay: '4.4s', rot: '-8deg', z: 20 },
-  { id: 7, src: stone7, left: '94.965%', top: '48.921%', width: '5.035%', height: '13.129%', delay: '5.25s', rot: '10deg', z: 18 },
+  { id: 1, src: stone1, left: '14.41%', top: '22.662%', width: '17.535%', height: '10.971%', delay: '0.15s', dur: '0.80s', dropY: '-115px', driftX: '-6px', rot: '-16deg', impactTilt: '3deg', reboundTilt: '-1.5deg', sinkY: '2.5px', z: 10 },
+  { id: 3, src: stone3, left: '51.562%', top: '26.619%', width: '17.014%', height: '14.568%', delay: '0.95s', dur: '0.84s', dropY: '-130px', driftX: '5px', rot: '13deg', impactTilt: '-2.5deg', reboundTilt: '1.2deg', sinkY: '2.5px', z: 11 },
+  { id: 4, src: stone4, left: '77.431%', top: '23.561%', width: '16.319%', height: '14.568%', delay: '1.75s', dur: '0.82s', dropY: '-125px', driftX: '7px', rot: '-14deg', impactTilt: '2.5deg', reboundTilt: '-1deg', sinkY: '2.5px', z: 12 },
+  { id: 2, src: stone2, left: '37.5%', top: '40.647%', width: '14.236%', height: '13.489%', delay: '2.55s', dur: '0.86s', dropY: '-155px', driftX: '-8px', rot: '18deg', impactTilt: '-3deg', reboundTilt: '1.5deg', sinkY: '3px', z: 15 },
+  { id: 5, src: stone5, left: '85.417%', top: '33.813%', width: '13.889%', height: '11.151%', delay: '3.35s', dur: '0.84s', dropY: '-145px', driftX: '6px', rot: '14deg', impactTilt: '2.5deg', reboundTilt: '-1.2deg', sinkY: '2.5px', z: 16 },
+  { id: 6, src: stone6, left: '59.028%', top: '31.295%', width: '28.472%', height: '28.957%', delay: '4.15s', dur: '0.96s', dropY: '-175px', driftX: '-4px', rot: '-9deg', impactTilt: '2deg', reboundTilt: '-1deg', sinkY: '4px', z: 20 },
+  { id: 7, src: stone7, left: '94.965%', top: '48.921%', width: '5.035%', height: '13.129%', delay: '4.95s', dur: '0.78s', dropY: '-160px', driftX: '3px', rot: '12deg', impactTilt: '-2deg', reboundTilt: '1deg', sinkY: '2px', z: 18 },
 ];
 
 function getTabFromHash() {
@@ -404,35 +404,61 @@ export default function App() {
                         }`}
                         aria-hidden="true"
                       >
-                        {FLYER_STONES.map((stone) => (
-                          <React.Fragment key={stone.id}>
-                            {/* Subtle carbon dust puff where stone lands */}
-                            <span
-                              className="absolute w-10 h-3 rounded-full bg-amber-200/35 blur-[3px] animate-carbon-dust"
-                              style={{
-                                left: `calc(${stone.left} + ${parseFloat(stone.width) / 2}%)`,
-                                top: `calc(${stone.top} + ${parseFloat(stone.height) * 0.85}%)`,
-                                animationDelay: stone.delay,
-                                zIndex: stone.z - 1,
-                              }}
-                            />
-                            {/* Real gold nugget layer from the flyer */}
-                            <img
-                              src={stone.src}
-                              alt=""
-                              className="absolute block drop-shadow-[0_6px_8px_rgba(0,0,0,0.65)] animate-real-stone-drop select-none"
-                              style={{
-                                left: stone.left,
-                                top: stone.top,
-                                width: stone.width,
-                                height: stone.height,
-                                zIndex: stone.z,
-                                '--start-rot': stone.rot,
-                                animationDelay: stone.delay,
-                              }}
-                            />
-                          </React.Fragment>
-                        ))}
+                        {FLYER_STONES.map((stone) => {
+                          const centerLeft = `calc(${stone.left} + ${parseFloat(stone.width) / 2}%)`;
+                          const baseTop = `calc(${stone.top} + ${parseFloat(stone.height) * 0.88}%)`;
+                          return (
+                            <React.Fragment key={stone.id}>
+                              {/* Approaching contact shadow on carbon surface */}
+                              <span
+                                className="absolute rounded-full bg-black/85 blur-[4px] animate-stone-shadow"
+                                style={{
+                                  left: centerLeft,
+                                  top: baseTop,
+                                  width: `calc(${stone.width} * 0.85)`,
+                                  height: '4%',
+                                  animationDelay: stone.delay,
+                                  '--drop-dur': stone.dur,
+                                  zIndex: stone.z - 2,
+                                }}
+                              />
+                              {/* Fine carbon powder puff bursting outward on impact */}
+                              <span
+                                className="absolute rounded-full bg-neutral-700/75 ring-1 ring-amber-200/20 blur-[3px] animate-carbon-dust"
+                                style={{
+                                  left: centerLeft,
+                                  top: baseTop,
+                                  width: `calc(${stone.width} * 1.15)`,
+                                  height: '5%',
+                                  animationDelay: stone.delay,
+                                  '--drop-dur': stone.dur,
+                                  zIndex: stone.z - 1,
+                                }}
+                              />
+                              {/* Real gold nugget layer from the flyer */}
+                              <img
+                                src={stone.src}
+                                alt=""
+                                className="absolute block drop-shadow-[0_6px_8px_rgba(0,0,0,0.65)] animate-real-stone-drop select-none"
+                                style={{
+                                  left: stone.left,
+                                  top: stone.top,
+                                  width: stone.width,
+                                  height: stone.height,
+                                  zIndex: stone.z,
+                                  '--drop-y': stone.dropY,
+                                  '--drift-x': stone.driftX,
+                                  '--start-rot': stone.rot,
+                                  '--tilt-impact': stone.impactTilt,
+                                  '--tilt-rebound': stone.reboundTilt,
+                                  '--sink-y': stone.sinkY,
+                                  '--drop-dur': stone.dur,
+                                  animationDelay: stone.delay,
+                                }}
+                              />
+                            </React.Fragment>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
