@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import flyerImage from './assets/kaychem-flyer.png';
+import BoilerBlueprint from './components/BoilerBlueprint';
 import { 
   Flame, 
   Sparkles, 
@@ -9,17 +10,12 @@ import {
   Phone, 
   MessageCircle, 
   Layers, 
-  TrendingUp, 
-  Award, 
   CheckCircle2, 
   ArrowRight, 
   Calculator, 
   Gauge, 
   Fuel, 
-  Wrench, 
-  ChevronRight, 
   Building2, 
-  Mail, 
   ExternalLink,
   Menu,
   X
@@ -31,6 +27,9 @@ export default function App() {
   // WhatsApp & Contact settings
   const [phone] = useState("+263 78 637 7804");
   const [whatsappNumber] = useState("263786377804"); // international format without +
+  const exactCoordinates = "-17.849232,31.126521";
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${exactCoordinates}`;
+  const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${exactCoordinates}&z=18&output=embed`;
 
   // Calculator State
   const [carbonWeightKg, setCarbonWeightKg] = useState(1000);
@@ -255,7 +254,7 @@ export default function App() {
               </h1>
 
               <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Operating at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare, Kaychem Pvt Ltd delivers maximum gold yield through high-temperature elution stripping, high-pressure industrial steam boilers, and complete metallurgical security.
+                Operating at <strong>26 Whites Way, Msasa</strong> (along Mutare Road), Harare, Kaychem Pvt Ltd delivers maximum gold yield through Ministry-approved 1,000 kg elution boilers (Units B, C &amp; D), controlled 115°C stripping, and complete metallurgical security.
               </p>
 
               {/* Tagline Box from Flyer */}
@@ -342,11 +341,11 @@ export default function App() {
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/60 border border-white/5 text-gray-300">
                       <Flame className="w-4 h-4 text-amber-400" />
-                      <span>High Steam Temp</span>
+                      <span>115°C / 100 kPa Boilers</span>
                     </div>
                     <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/60 border border-white/5 text-gray-300">
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      <span>24/7 Security</span>
+                      <span>Ministry Approved</span>
                     </div>
                   </div>
 
@@ -409,23 +408,23 @@ export default function App() {
                 <Flame className="w-6 h-6" />
               </div>
               <h4 className="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
-                Industrial Boilers & Steam
+                Certified Elution Boilers (B, C &amp; D)
               </h4>
               <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                High-capacity industrial steam boilers dedicated to gold processing circuits, maintaining steady operational temperatures up to 130°C.
+                Custom-built 1,000 kg stainless and 6mm mild steel elution boilers powered by 9 heater elements and feed water pumps up to 115°C at 100 kPa.
               </p>
               <ul className="space-y-2 text-xs text-gray-300 border-t border-white/5 pt-4">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Steam supply for elution columns & heat exchangers</span>
+                  <span>Approved by Chief Govt. Mining Engineer (Ministry of Mines)</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Boiler leasing, installation & steam line maintenance</span>
+                  <span>Tested &amp; certified by Probitas Engineers</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>High safety compliance & certified pressure vessels</span>
+                  <span>Auto/manual pressure relief &amp; safety rupture protection</span>
                 </li>
               </ul>
             </div>
@@ -543,118 +542,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* BOILERS HIGHLIGHT SECTION */}
+      {/* BOILERS HIGHLIGHT & BLUEPRINT SECTION */}
       <section id="boilers" className="py-20 relative bg-[#090b10] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#121622] via-[#10131a] to-[#0a0c10] border border-amber-500/30 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-            
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20">
-                  <Flame className="w-4 h-4" />
-                  <span>SPECIALIZED MINING BOILERS</span>
-                </div>
-
-                <h3 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                  High-Pressure Boilers Purpose-Built for Gold Stripping
-                </h3>
-
-                <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                  Temperature control is the single most critical variable in gold carbon elution. Kaychem operates and supplies heavy-duty industrial boilers that maintain pressurized, stable steam flow to heat your pregnant eluant solution to optimal desorption levels (110°C - 130°C).
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-1">
-                    <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                      <Gauge className="w-4 h-4" /> Rapid Heat Exchange
-                    </div>
-                    <p className="text-xs text-gray-400">Guarantees faster elution cycles and saves hours on every batch cycle.</p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-1">
-                    <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                      <Fuel className="w-4 h-4" /> Multi-Fuel Adaptability
-                    </div>
-                    <p className="text-xs text-gray-400">Engineered for dependable operation across diesel, coal, and electrical firing.</p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-1">
-                    <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                      <Wrench className="w-4 h-4" /> Boiler Hire & Maintenance
-                    </div>
-                    <p className="text-xs text-gray-400">Available for contract elution at our Msasa plant or site delivery & setup.</p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-1">
-                    <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                      <ShieldCheck className="w-4 h-4" /> Certified Safety Rated
-                    </div>
-                    <p className="text-xs text-gray-400">Equipped with calibrated pressure relief valves, sight glasses & safety locks.</p>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-wrap gap-4">
-                  <a 
-                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20need%20details%20regarding%20Boilers%20for%20Gold%20Processing.`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20"
-                  >
-                    <span>Inquire About Boilers</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Boiler Diagram / Specs Box */}
-              <div className="lg:col-span-5 bg-black/80 rounded-2xl p-6 border border-white/10 shadow-inner">
-                <div className="border-b border-white/10 pb-4 mb-4 flex justify-between items-center">
-                  <div>
-                    <span className="text-xs text-amber-400 font-bold uppercase tracking-wider">Specifications</span>
-                    <h5 className="text-lg font-bold text-white">Kaychem Boiler Plant</h5>
-                  </div>
-                  <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-semibold">
-                    Msasa Facility
-                  </span>
-                </div>
-
-                <div className="space-y-3.5 text-xs sm:text-sm">
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">Operating Temperature</span>
-                    <span className="font-mono font-bold text-amber-400">110°C - 135°C</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">System Pressure</span>
-                    <span className="font-mono font-bold text-white">3.5 - 5.5 Bar (Pressurized)</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">Compatible Elution</span>
-                    <span className="font-mono font-bold text-white">Zadra / AARL Columns</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">Carbon Batch Capacity</span>
-                    <span className="font-mono font-bold text-amber-400">500 kg to 5,000 kg / run</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">Continuous Duty Cycle</span>
-                    <span className="font-mono font-bold text-white">24/7 Monitored Operation</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/5">
-                    <span className="text-gray-400">Client Witnessing</span>
-                    <span className="font-mono font-bold text-emerald-400">Allowed & Welcomed</span>
-                  </div>
-                </div>
-
-                <div className="mt-6 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center">
-                  <span className="text-xs text-amber-300 font-medium">
-                    🔥 Our steam power delivers maximum stripped gold yield with zero thermal dips.
-                  </span>
-                </div>
-              </div>
-
-            </div>
-
+          <div className="bg-gradient-to-br from-[#121622] via-[#10131a] to-[#0a0c10] border border-amber-500/30 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+            <BoilerBlueprint whatsappNumber={whatsappNumber} />
           </div>
         </div>
       </section>
@@ -846,9 +738,9 @@ export default function App() {
             {/* Step 3 */}
             <div className="bg-[#121520] p-6 rounded-2xl border border-white/5 relative group hover:border-amber-500/40 transition-all">
               <div className="text-3xl font-black text-amber-400/30 mb-2 font-mono">03</div>
-              <h4 className="text-base font-bold text-white mb-2">Steam Elution</h4>
+              <h4 className="text-base font-bold text-white mb-2">Boiler Elution</h4>
               <p className="text-xs text-gray-400 leading-relaxed">
-                Industrial boiler drives hot pressurized eluant solution (120°C+, NaOH + NaCN) through the column, stripping gold into the pregnant solution.
+                Our 9-element heated elution boilers circulate hot eluant (up to 115°C at 100 kPa, NaOH + NaCN) through the 1,000 kg vessel and trapping box into the pregnant circuit.
               </p>
             </div>
 
@@ -901,7 +793,7 @@ export default function App() {
                     <span className="font-bold text-amber-400 flex items-center gap-1.5">
                       <Building2 className="w-4 h-4" /> Physical Address
                     </span>
-                    <p className="text-gray-300">26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe</p>
+                    <p className="text-gray-300">26 Whites Way, Msasa (Beside MSF Belgium Warehouse, Along Mutare Road), Harare</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-black/50 border border-white/5 space-y-1">
@@ -914,7 +806,7 @@ export default function App() {
 
                 <div className="flex flex-wrap gap-4 pt-2">
                   <a 
-                    href="https://maps.google.com/?q=26+Whites+Way+Msasa+Harare+Zimbabwe" 
+                    href={googleMapsUrl} 
                     target="_blank" 
                     rel="noreferrer"
                     className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm flex items-center gap-2 transition-all shadow-md"
@@ -925,7 +817,7 @@ export default function App() {
                   </a>
 
                   <a 
-                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20am%20coming%20to%20your%20facility%20at%2026%20Whites%20Way,%20Msasa,%20Harare.`}
+                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Kaychem,%20I%20am%20coming%20to%20your%20facility%20at%2026%20Whites%20Way,%20Msasa%20(beside%20MSF%20Belgium%20Warehouse),%20Harare.%20Pin:%20https://www.google.com/maps/search/?api=1%26query=${exactCoordinates}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-6 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-bold text-sm flex items-center gap-2 transition-all"
@@ -939,21 +831,36 @@ export default function App() {
 
               {/* Map Preview Graphic */}
               <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black/80 p-6 space-y-4">
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black/80 p-5 space-y-4">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
                       <span className="text-sm font-bold text-white">Facility Status: Open</span>
                     </div>
-                    <span className="text-xs text-amber-400 font-mono">26 Whites Way</span>
+                    <span className="text-xs text-amber-400 font-mono">Beside MSF Belgium</span>
                   </div>
 
-                  <div className="h-44 rounded-xl bg-[#1a202c] flex flex-col items-center justify-center p-4 text-center border border-white/5 relative overflow-hidden">
-                    <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                    <MapPin className="w-10 h-10 text-amber-400 animate-bounce mb-2 relative z-10" />
-                    <div className="relative z-10 font-bold text-white text-base">KAYCHEM PVT LTD</div>
-                    <div className="relative z-10 text-xs text-gray-300">26 Whites Way, Msasa, Harare</div>
-                    <div className="relative z-10 text-[11px] text-amber-400 mt-1">Along Mutare Road Corridor • Heavy Transport Access</div>
+                  <div className="relative h-56 rounded-xl overflow-hidden border border-white/10 bg-[#1a202c]">
+                    <iframe
+                      title="Kaychem Pvt Ltd - 26 Whites Way, Msasa, Harare"
+                      src={googleMapsEmbedUrl}
+                      className="w-full h-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] bg-white/5 px-3 py-2 rounded-lg border border-white/5">
+                    <span className="text-gray-300 font-mono">GPS: -17.849232, 31.126521</span>
+                    <a
+                      href={googleMapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-400 hover:underline font-semibold flex items-center gap-1"
+                    >
+                      <span>Exact Pin</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
 
                   <div className="text-xs text-gray-400 space-y-1">
@@ -1028,17 +935,22 @@ export default function App() {
                   </div>
                 </a>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#141824] border border-white/5">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#141824] border border-white/5 hover:border-amber-500/40 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black transition-all">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-gray-400">Msasa Plant</div>
-                    <div className="text-sm font-semibold text-white">
+                    <div className="text-xs text-gray-400">Msasa Plant (Open in Maps)</div>
+                    <div className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors">
                       26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe
                     </div>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
 
