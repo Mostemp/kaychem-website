@@ -200,13 +200,66 @@
   animation-fill-mode: both;
 }
 
+/* Continuous 3D perspective ore train rolling forward along tunnel tracks */
+@keyframes mineTrainRoll {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  12.5% {
+    transform: translate3d(0px, 0.5px, 0) scale(1.0905);
+  }
+  25% {
+    transform: translate3d(0px, -0.4px, 0) scale(1.1892);
+  }
+  37.5% {
+    transform: translate3d(0px, 0.6px, 0) scale(1.2968);
+  }
+  50% {
+    transform: translate3d(0px, -0.4px, 0) scale(1.4142);
+  }
+  62.5% {
+    transform: translate3d(0px, 0.5px, 0) scale(1.5422);
+  }
+  75% {
+    transform: translate3d(0px, -0.5px, 0) scale(1.6818);
+  }
+  87.5% {
+    transform: translate3d(0px, 0.4px, 0) scale(1.834);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(2);
+  }
+}
+
+@keyframes tunnelLightPulse {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.12);
+  }
+}
+
+.animate-mine-train {
+  animation: mineTrainRoll 7.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-tunnel-light {
+  animation: tunnelLightPulse 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-gold-mist-a,
   .animate-gold-mist-b,
   .animate-gold-mist-c,
   .animate-real-stone-drop,
   .animate-stone-shadow,
-  .animate-carbon-dust {
+  .animate-carbon-dust,
+  .animate-mine-train,
+  .animate-tunnel-light {
     animation: none;
   }
 }
