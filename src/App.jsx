@@ -59,8 +59,8 @@ export default function App() {
   };
   
   // WhatsApp & Contact settings
-  const [phone] = useState("+263 78 637 7804");
-  const [whatsappNumber] = useState("263786377804"); // international format without +
+  const [phone] = useState("+263 77 331 5488");
+  const [whatsappNumber] = useState("263773315488"); // international format without +
   const exactCoordinates = "-17.849232,31.126521";
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${exactCoordinates}`;
   const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${exactCoordinates}&z=18&output=embed`;

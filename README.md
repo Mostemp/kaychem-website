@@ -2,7 +2,7 @@
 
 > **"FOR BEST RESULTS, CHOOSE KAYCHEM"**  
 > Operational Hub: 26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe  
-> Direct Contact & WhatsApp: `+263 78 637 7804`
+> Direct Contact & WhatsApp: `+263 77 331 5488`
 
 Official modern web application for **KAYCHEM Pvt Ltd**, specialists in **Gold Carbon Elution Services** and **Industrial Steam Boilers for Gold Processing**.
 
@@ -14,7 +14,7 @@ Official modern web application for **KAYCHEM Pvt Ltd**, specialists in **Gold C
 - **Specialized Industrial Boilers**: High-temperature (110°C–135°C), pressurized steam systems for elution columns and gold processing circuits.
 - **Interactive Elution Turnaround & Recovery Calculator**: Instant estimation of recoverable grams, troy ounces, and cycle duration with 1-click WhatsApp quote dispatch.
 - **Strategic Msasa Location Showcase**: Details direct highway access along the Mutare Road mining transport corridor.
-- **Zimbabwe Miner Lead Conversion**: Integrated direct calling (`+263 78 637 7804`) and instant WhatsApp chat for fast batch scheduling.
+- **Zimbabwe Miner Lead Conversion**: Integrated direct calling (`+263 77 331 5488`) and instant WhatsApp chat for fast batch scheduling.
 
 ---
 
@@ -50,5 +50,5 @@ The optimized production bundle will be created in the `dist/` directory.
 
 ## 📞 Contact Information
 - **Facility:** 26 Whites Way, Msasa (Along Mutare Road), Harare, Zimbabwe
-- **Phone / WhatsApp:** `+263 78 637 7804`
+- **Phone / WhatsApp:** `+263 77 331 5488`
 - **Email / Inquiries:** Through the website contact form or direct WhatsApp
